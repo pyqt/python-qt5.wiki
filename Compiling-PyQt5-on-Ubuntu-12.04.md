@@ -1,4 +1,4 @@
-This guide provides basic instructions on getting PyQt5 compiled on Ubuntu 12.04 x64.
+This guide provides basic instructions on getting PyQt5 compiled on Ubuntu 12.04 x64 for Python 2.7
 
 ### Installation
 
