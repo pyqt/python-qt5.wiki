@@ -27,14 +27,16 @@ $ sudo apt-get install qtdeclarative5-dev
 
 3. Compile SIP
 
-```bash
+  ```bash
 $ cd sip-4.16.5
 $ python configure.py
 $ make
 $ sudo make install
 ```
 
-```bash
+4. Compile PyQt
+
+  ```bash
 # --qmake: Tell compiler about location of Qt binaries
 # --sip-incdir: Tell compiler about location of SIP
 $ cd ../PyQt-gpl-5.3.2
@@ -42,6 +44,20 @@ $ python configure.py --qmake ~/Qt/5.3/gcc_64/bin/qmake --sip-incdir ../sip-4.16
 $ make
 $ sudo make install
 ```
+
+### Done
+
+PyQt should now be accessible from the version of Python you first ran configure.py with.
+
+```python
+>>> import sys
+>>> from PyQt5 import QtWidgets
+>>> app = QtWidgets.QApplication(sys.argv)
+>>> button = QtWidgets.QPushButton("Hello, World!")
+>>> button.show()
+```
+
+If this produces a new window with a single button in it, you're good to go!
 
 #### References
 
