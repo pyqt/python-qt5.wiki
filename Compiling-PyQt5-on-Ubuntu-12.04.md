@@ -23,6 +23,9 @@ To complete this compilation, you'll need to three things.
 # Install C++ compiler for Make
 $ sudo apt-get install build-essential
 
+# Install Python source
+$ sudo apt-get install python-dev
+
 # Install PyQt-specific libraries for Ubuntu
 $ sudo apt-add-repository ppa:ubuntu-sdk-team/ppa
 $ sudo apt-get update
