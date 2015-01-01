@@ -39,6 +39,6 @@ $ cd ../PyQt5*
 $ python configure.py --qmake ~/Qt/5.3/gcc_64/bin/qmake --sip-incdir ../sip-*/siplib
 ```
 
-#### Resources
+#### References
 
 - [Plashless blog](http://plashless.wordpress.com/2014/03/26/building-pyqt5-for-python2-7-on-a-clean-ubuntu-13-10-build-machine/)
