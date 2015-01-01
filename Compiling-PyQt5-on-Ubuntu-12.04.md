@@ -74,9 +74,9 @@ $ make
 $ sudo make install
 ```
 
-### Done
+### Testing
 
-PyQt should now be accessible from the version of Python you first ran configure.py with.
+PyQt should now be accessible from the version of Python you first ran `configure.py` with.
 
 ```python
 >>> import sys
@@ -87,6 +87,8 @@ PyQt should now be accessible from the version of Python you first ran configure
 ```
 
 If this produces a new window with a single button in it, you're good to go!
+
+If not, you can contact me at [marcus@abstractfactory.io](mailto:marcus@abstractfactory.io).
 
 #### References
 
