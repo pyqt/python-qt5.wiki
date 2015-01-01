@@ -28,14 +28,14 @@ $ sudo apt-get install qtdeclarative5-dev
 3. Compile SIP
 
 ```bash
-$ cd sip-*
+$ cd sip-4.16.5
 $ python configure.py
 ```
 
 ```bash
 # --qmake: Tell compiler about location of Qt binaries
 # --sip-incdir: Tell compiler about location of SIP
-$ cd ../PyQt5*
+$ cd ../PyQt-gpl-5.3.2
 $ python configure.py --qmake ~/Qt/5.3/gcc_64/bin/qmake --sip-incdir ../sip-*/siplib
 ```
 
