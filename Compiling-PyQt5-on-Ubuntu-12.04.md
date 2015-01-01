@@ -53,11 +53,23 @@ $ sudo make install
 4. Compile PyQt
 
   ```bash
-# --qmake: Tell compiler about location of Qt binaries
-# --sip-incdir: Tell compiler about location of SIP
 $ cd ../PyQt-gpl-5.3.2
-$ python configure.py --qmake ~/Qt/5.3/gcc_64/bin/qmake --sip-incdir ../sip-4.16.5/siplib
+
+# This takes a minute or two.
+#
+# --qmake: Tell compiler about location of Qt binaries
+# --sip-incdir: Tell compiler about location of sip library
+$ python configure.py --qmake ~/Qt5.3.1/5.3/gcc_64/bin/qmake --sip-incdir ../sip-4.16.5/siplib
+
+# The PyQt makefile assumes the Python libraries that we just installed
+# to be located in a different location than what Ubuntu has chosen to
+# store them. We'll symlink the actual location into the assumed location.
+$ sudo ln -s /usr/include/python2.7 /usr/local/include/python2.7
+
+# Now we can run make. This can take up to 60 minutes to finish.
 $ make
+
+# This takes less than a minute
 $ sudo make install
 ```
 
