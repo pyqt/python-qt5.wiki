@@ -36,7 +36,7 @@ $ python configure.py
 # --qmake: Tell compiler about location of Qt binaries
 # --sip-incdir: Tell compiler about location of SIP
 $ cd ../PyQt-gpl-5.3.2
-$ python configure.py --qmake ~/Qt/5.3/gcc_64/bin/qmake --sip-incdir ../sip-*/siplib
+$ python configure.py --qmake ~/Qt/5.3/gcc_64/bin/qmake --sip-incdir ../sip-4.16.5/siplib
 ```
 
 #### References
