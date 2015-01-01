@@ -66,7 +66,8 @@ $ python configure.py --qmake ~/Qt5.3.1/5.3/gcc_64/bin/qmake --sip-incdir ../sip
 # store them. We'll symlink the actual location into the assumed location.
 $ sudo ln -s /usr/include/python2.7 /usr/local/include/python2.7
 
-# Now we can run make. This can take up to 60 minutes to finish.
+# Now we can run make.
+# Note: This could potentially take an hour or two.
 $ make
 
 # This takes less than a minute
