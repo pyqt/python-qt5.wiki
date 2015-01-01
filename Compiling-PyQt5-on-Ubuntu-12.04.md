@@ -20,6 +20,10 @@ To complete this compilation, you'll need to three things.
 2. Install Dependencies
 
  ```bash
+# Install C++ compiler for Make
+$ sudo apt-get install build-essential
+
+# Install PyQt-specific libraries for Ubuntu
 $ sudo apt-add-repository ppa:ubuntu-sdk-team/ppa
 $ sudo apt-get update
 $ sudo apt-get install qtdeclarative5-dev
