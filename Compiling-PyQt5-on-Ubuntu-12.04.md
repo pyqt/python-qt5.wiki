@@ -1,5 +1,19 @@
 This guide provides basic instructions on getting PyQt5 compiled on Ubuntu 12.04 x64 for Python 2.7
 
+### Prerequisites
+
+To complete this compilation, you'll need to three things.
+
+1. Download and install [`Qt 5.3.1`][qt]
+2. Download and unpack [`sip`][sip]
+3. Download and unpack [`PyQt 5.3.2`][pyqt]
+
+> 5.4 was recently released, and it's quite likely that the process is identical to compiling 5.3.1, but I have yet to give it a try.
+
+[sip]: http://sourceforge.net/projects/pyqt/files/sip/sip-4.16.5/sip-4.16.5.tar.gz
+[pyqt]: http://sourceforge.net/projects/pyqt/files/PyQt5/PyQt-5.3.2/PyQt-gpl-5.3.2.tar.gz/download
+[qt]: http://download.qt.io/archive/qt/5.3/5.3.1/qt-opensource-linux-x64-5.3.1.run
+
 ### Installation
 
 1. Make sure you use Qt 5.3.1, and **not** 5.3.2 as it is not yet supported.
