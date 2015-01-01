@@ -5,7 +5,7 @@ This guide provides basic instructions on getting PyQt5 compiled on Ubuntu 12.04
 To complete this compilation, you'll need to three things.
 
 1. Download and install [`Qt 5.3.1`][qt]
-2. Download and unpack [`sip`][sip]
+2. Download and unpack [`sip-4.16.5`][sip]
 3. Download and unpack [`PyQt 5.3.2`][pyqt]
 
 > 5.4 was recently released, and it's quite likely that the process is identical to compiling 5.3.1, but I have yet to give it a try.
