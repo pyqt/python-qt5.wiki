@@ -16,7 +16,16 @@ To complete this compilation, you'll need to three things.
 
 ### Installation
 
-1. Make sure you use Qt 5.3.1, and **not** 5.3.2 as it is not yet supported.
+1. Install Qt
+
+ ![image](https://cloud.githubusercontent.com/assets/2152766/5592434/d2aa20f6-91c6-11e4-9aff-f569c9b68308.png)
+
+ ```bash
+# First turn the newly downloaded file into an executable
+$ chomd +x qt-opensource-linux-x64-5.3.1.run
+$ ./qt-opensource-linux-x64-5.3.1.run
+```
+
 2. Install Dependencies
 
  ```bash
