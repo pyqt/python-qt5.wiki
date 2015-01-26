@@ -9,7 +9,7 @@
 
 Once the repository is in a *working state*, it's time to upload onto PyPI.
 
-> WARNING: Make sure all is well before you upload, as updating versions on PyPI is quite tedious and it's good to ensure that all versions in there are fully functional, in case anyone would like to downgrade or use custom versions. You can install locally via `pip` directly from GitHub, see [here][pip] for more information on how to do that.
+> WARNING: Make sure all is well before you upload, as updating versions on PyPI is quite tedious and it's good to ensure that all versions in there are fully functional, in case anyone would like to downgrade or use custom versions. You can install locally via `pip` directly from GitHub to test things out, see [here][pip] for more information on how to do that.
 
 1. Increment the version number within [`__init__.py`][version] tag the current commit with the current version number; e.g. 0.1.8.
 
