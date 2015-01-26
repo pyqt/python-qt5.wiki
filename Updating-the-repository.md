@@ -18,6 +18,11 @@ Once the repository is in a *working state*, it's time to upload onto PyPI.
  version_info = (0, 1, 8) # Increment this
  ```
 
+ - For **small fixes** and **updates**, increment the `patch` component; e.g. `8` in this case.
+ - For updates to the **PyQt5** or **Qt** distribution, increment the `minor` component; e.g. `1` in this case.
+ - For updates that make distributions **incompatible** between each other, increment the `major` component, `0` in this case.
+ - In general, follow the [Semantic Versioning scheme][semver]
+
 2. Update the **Qt** and **PyQt5** version numbers with those you use to compile.
 
   ```python
@@ -34,3 +39,4 @@ Once the repository is in a *working state*, it's time to upload onto PyPI.
 [pip]: http://stackoverflow.com/questions/20101834/pip-install-from-github-repo-branch
 [version]: https://github.com/pyqt/python-qt5/blob/master/PyQt5/__init__.py#L34
 [Releases]: https://github.com/pyqt/python-qt5/releases
+[semver]: http://semver.org/
