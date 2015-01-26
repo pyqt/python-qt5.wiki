@@ -20,6 +20,18 @@ Once the repository is in a *working state*, it's time to upload onto PyPI.
  __version__ = version
  ```
 
+2. Update the **Qt** and **PyQt5** version numbers with those you use to compile.
+
+  ```python
+  pyqt_version_info = (5, 3, 2)
+  pyqt_version = "%s.%s.%s" % pyqt_version_info
+  __pyqt_version__ = pyqt_version
+
+  qt_version_info = (5, 3, 1)
+  qt_version = "%s.%s.%s" % qt_version_info
+  __qt_version__ = qt_version
+  ```
+
 2. Commit to GitHub
 3. Tag the release *using the version as name*. Once tagged, Travis will automatically upload to PyPI.
  
