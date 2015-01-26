@@ -15,7 +15,7 @@ Once the repository is in a *working state*, it's time to upload onto PyPI.
 
  ```python
  # Expose versions
- version_info = (0, 1, 9) # Increment this
+ version_info = (0, 1, 8) # Increment this
  ```
 
 2. Update the **Qt** and **PyQt5** version numbers with those you use to compile.
