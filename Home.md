@@ -2,7 +2,9 @@
 
 Differences between this and the official release by riverbanksoftware:
 
-- SIP bundled is bundled
+- SIP is bundled
 - uic/port_v3 removed
+- [[qt.conf is bundled|Initialisation]]
+- [[Added versioning information|Versioning]]
 
 See table of contents for more information.
