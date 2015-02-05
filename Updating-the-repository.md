@@ -1,16 +1,191 @@
-*Steps to reproduce the current state of the repository*
+This document is intended for contributors who wishes to update or modify this repository.
+
+<br>
+<br>
+<br>
+
+# Setup
+
+Before we get started, let's make sure we're on the same page.
+
+- You are running a 64-bit version of Windows 7 or above
+- You have Visual Studio 2013
+- You have downloaded and installed the [MSVC 2013 version of Qt][Qt]
+- You have downloaded and extracted [sip][] and [PyQt5][]
+
+[Qt]: http://www.qt.io/download-open-source/
+[sip]: http://www.riverbankcomputing.com/software/sip/download
+[PyQt5]: http://www.riverbankcomputing.com/software/pyqt5/download
+
+<br>
+<br>
+<br>
+
+# Compilation
+
+Head on over to your terminal and let's get compiling.
+
+> Please note that the compilation can take over an hour to finish.
+
+<br>
+
+#### Compiling Sip
+
+```bash
+# Setup Visual C++ x64
+$ "c:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\amd64\vcvars64.bat"
+# Start compiling
+$ cd sip-4.16.5
+$ python configure.py
+$ nmake
+$ nmake install
+```
+
+<br>
+
+#### Compiling PyQt5
+
+```bash
+# With Visual C++ x64 setup, let's continue
+$ cd ..\PyQt-gpl-5.4
+# This part requires that the Qt binaries are on your PATH
+$ set PATH=%PATH%;C:\Qt\5.4\msvc2013_64\bin
+$ python configure.py
+$ nmake
+$ nmake install
+```
+
+<br>
+
+Several minutes later, you should have a working copy of PyQt5 and sip in your Python's site-packages directory.
+
+```cmd
+c:\Python27\Lib\site-packages\PyQt5
+```
+
+<br>
+
+#### Testing to be sure
+
+```cmd
+$ python
+>>> import sys
+>>> from PyQt5 import QtWidgets
+>>> app = QtWidgets.QApplication(sys.argv)
+>>> button = QtWidgets.QPushButton("Hello")
+>>> button.setFixedSize(200, 200)
+>>> button.show()
+```
+
+You should be seeing a window with a single clickable button in it.
+
+<br>
+<br>
+<br>
+
+# Bundling
+
+Now for the tricky part. Qt, and therefore PyQt, have a number of requirements on the environment in which it is to be run.
+
+Right off the bat, you'll notice that if you run run the same test from above in a *new* terminal, it will fail.
+
+```python
+>>> from PyQt5 import QtWidgets
+ImportError: DLL load failed: The specified module could not be found.
+```
+
+This is due to the environment we setup prior to compiling. To emulate this environment, we'll have to configure it. Ideally without user interaction.
+
+<br>
+
+#### Bundling binaries
+
+The first and most obvious fact is that we need to include the Qt binaries into the distribution. PyQt cannot work without the original Qt binaries.
+
+We can prove this by including the binaries to the `PATH` and running the above test again.
+
+```cmd
+$ set PATH=%PATH%;C:\Qt\5.4\msvc2013_64\bin
+$ python
+>>> import sys
+>>> from PyQt5 import QtWidgets
+>>> app = QtWidgets.QApplication(sys.argv)
+>>> button = QtWidgets.QPushButton("Hello")
+>>> button.setFixedSize(200, 200)
+>>> button.show()
+# Works!
+```
+
+The `\bin` directory is however very large, how do we know which ones to include? I'm glad you asked. In a nutshell, we need *all* of them, except for..
+
+- Files ending with "d.dll"
+- Files ending with ".pdb"
+
+Let's copy them all over and run this snipped to clean up.
+
+- [clean_binaries.py](https://gist.github.com/mottosso/042043b9680ca88c225e)
+
+From your terminal.
+
+```cmd
+$ cd c:\Python27\Lib\site-packages\PyQt5
+$ python clean_binaries.py
+...
+Removing .\Qt5Widgetsd.dll
+Removing .\Qt5Widgetsd.pdb
+Removing .\Qt5WinExtrasd.dll
+Removing .\Qt5WinExtrasd.pdb
+Removing .\Qt5Xmld.dll
+Removing .\Qt5Xmld.pdb
+Removing .\Qt5XmlPatternsd.dll
+Removing .\Qt5XmlPatternsd.pdb
+Finished
+```
+
+<br>
+
+#### Testing
+
+With that out of the way, let's test it.
+
+```cmd
+$ python
+>>> import sys
+>>> from PyQt5 import QtWidgets
+>>> app = QtWidgets.QApplication(sys.argv)
+>>> button = QtWidgets.QPushButton("Hello")
+>>> button.setFixedSize(200, 200)
+>>> button.show()
+```
+
+Amazing. What's next? Well, turns out it doesn't quite stop there. There is another dependency that comes to us from Visual Studio-land. And that is the Visual C++ Redistributable.
+
+```cmd
+msvcr120.dll
+msvcp120.dll
+
+# Located in
+C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT
+```
+
+To prove this, boot up another workstation. Ideally one without anything installed (you have one of those, right?). Copy your distribution over and run the text from above.
+
+
 
 1. Include original source (required by the LGPL license)
 2. How to compile
 3. How to bundle
 4. How to trigger a PyPI build (via travis, currently)
 
+<br>
+<br>
+<br>
+
 ## Upload to PyPI
 
 Once the repository is in a *working state*, it's time to upload onto PyPI.
 
-> WARNING: Make sure all is well before you upload, as updating versions on PyPI is quite tedious and it's good to ensure that all versions in there are fully functional, in case anyone would like to downgrade or use custom versions. You can install locally via `pip` directly from GitHub to test things out, see [here][pip] for more information on how to do that.
-
+1. Make sure your distribution works.
 1. Increment the version number within [`__init__.py`][version] tag the current commit with the current version number; e.g. 0.1.8.
 
  ```python
