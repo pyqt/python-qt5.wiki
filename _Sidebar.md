@@ -8,6 +8,7 @@ Welcome to the wiki for PyQt5 using Python 2.7. For Python 3.4, head [here][py34
 
 **Developer Resources**
 
+- [[Initialisation|Initialisation]]
 - [[Versioning|Versioning]]
 - [[Updating the repository|Updating the repository]]
 - [[Environment variables|Qt Environment Variable Reference]]
