@@ -170,7 +170,15 @@ C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC12
 
 To prove this, boot up another workstation. Ideally one without anything installed (you have one of those, right?). Copy your distribution over and run the text from above.
 
+<br>
+<br>
+<br>
 
+# THIS GUIDE IS NOT COMPLETE
+
+<br>
+<br>
+<br>
 
 1. Include original source (required by the LGPL license)
 2. How to compile
