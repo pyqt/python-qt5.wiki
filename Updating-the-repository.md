@@ -122,10 +122,12 @@ $ set PATH=%PATH%;C:\Qt\5.4\msvc2013_64\bin
 $ python test.py
 ```
 
-The `\bin` directory is however very large, how do we know which ones to include? I'm glad you asked. In a nutshell, we need *all* of them, except for..
+The `\bin` directory is however very large, how do we know which ones to include? I'm glad you asked. In a nutshell, without rigorious testing and assumption making, the safest thing we can do is to include *all* of them, except for..
 
 - Files ending with "d.dll"
 - Files ending with ".pdb"
+
+Which is only used for development.
 
 **Copy binaries**
 
