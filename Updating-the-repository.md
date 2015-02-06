@@ -166,7 +166,7 @@ Excellent. What's next?
 <br>
 <br>
 
-#### 2/4 - Bundling Plugins
+#### 2/6 - Bundling Plugins
 
 Qt ships with a number of plug-ins; one of these plug-ins is the QPA, for Qt Platform Abstraction. Without this, we will not be able to make much use of PyQt5.
 
