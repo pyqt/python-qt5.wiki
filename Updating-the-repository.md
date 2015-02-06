@@ -85,20 +85,22 @@ You should be seeing a window with a single clickable button in it.
 
 # Bundling
 
-Now for the tricky part. Qt, and therefore PyQt, have a number of requirements on the environment in which it is to be run.
+Now for the tricky part.
 
-Right off the bat, you'll notice that if you run run the same test from above in a *new* terminal, it will fail.
+Qt, and therefore PyQt, have a number of requirements on the environment in which it is to be run. Right off the bat, you'll notice that if you run run the same test from above in a *new* terminal, **it will fail**.
 
 ```python
 >>> from PyQt5 import QtWidgets
 ImportError: DLL load failed: The specified module could not be found.
 ```
 
-This is due to the environment we set up prior to compiling. At the end of this part, we would like to be able to distribute PyQt5 as a single self-contained folder to any computer with no strings attached.
+The reason it worked before was because of the `PATH` environment variable we set up for compilation, remember? The one pointing to the Qt `\bin` directory. But we can't ask users to first install PyQt5, and *then* install Qt. We'd like them to install *just* PyQt5 and be done with it. 
+
+And that's exactly what we'll be doing in this part.
 
 **Table of contents**
 
-1. Bundling binaries
+1. [Bundling binaries](#15-bundling-binaries)
 2. Bundling plugins
 3. Bundling qt.conf
 4. Bundling QML libraries
