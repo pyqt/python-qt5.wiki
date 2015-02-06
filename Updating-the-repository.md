@@ -126,8 +126,11 @@ The `\bin` directory is however very large, how do we know which ones to include
 
 - Files ending with "d.dll"
 - Files ending with ".pdb"
+- [exclusion_list.yaml][exclude]
 
 Which is only used for development.
+
+[exclude]: https://gist.github.com/mottosso/042043b9680ca88c225e#file-exclusion_list-yaml
 
 **Copy binaries**
 
@@ -503,6 +506,7 @@ And you're done. Thanks for taking the time to update the PyQt5 distribution and
 - Script this guide
 - More testing
 - Simplify [setup.py:get_package_data()](https://github.com/pyqt/python-qt5/blob/master/setup.py)
+- Update [exclusion_list.yaml][exclude]
 
 > Help wanted.
 
