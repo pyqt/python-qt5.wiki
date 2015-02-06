@@ -510,13 +510,14 @@ And you're done. Thanks for taking the time to update the PyQt5 distribution and
 
 # Todo
 
+> Help wanted.
+
 - Script this guide
 - More testing
   - Number of files installed via pip vs. number of original files (they should match)
 - Simplify [setup.py:get_package_data()](https://github.com/pyqt/python-qt5/blob/master/setup.py)
 - Update [exclusion_list.yaml][exclude]
 
-> Help wanted.
 
 [pip]: http://stackoverflow.com/questions/20101834/pip-install-from-github-repo-branch
 [version]: https://github.com/pyqt/python-qt5/blob/master/PyQt5/__init__.py#L34
