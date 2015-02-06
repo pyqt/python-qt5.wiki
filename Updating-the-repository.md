@@ -505,6 +505,7 @@ And you're done. Thanks for taking the time to update the PyQt5 distribution and
 
 - Script this guide
 - More testing
+  - Number of files installed via pip vs. number of original files (they should match)
 - Simplify [setup.py:get_package_data()](https://github.com/pyqt/python-qt5/blob/master/setup.py)
 - Update [exclusion_list.yaml][exclude]
 
