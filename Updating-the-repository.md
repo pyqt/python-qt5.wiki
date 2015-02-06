@@ -500,7 +500,7 @@ $ git push
 And you're done. Thanks for taking the time to update the PyQt5 distribution and happy programming!
 
 [travis]: https://travis-ci.org/pyqt/python-qt5
-[pypi]: https://pypi.python.org/pypi?%3Aaction=pkg_edit&name=python-qt5
+[pypi]: https://pypi.python.org/pypi/python-qt5
 
 <br>
 <br>
