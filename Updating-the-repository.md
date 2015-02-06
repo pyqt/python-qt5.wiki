@@ -101,15 +101,17 @@ And that's exactly what we'll be doing in this part.
 
 **Table of contents**
 
-1. [Bundling binaries](#15---bundling-binaries)
-2. [Bundling plugins](#25---bundling-plugins)
-3. [Bundling QML libraries](#45---bundling-qml-libraries)
-4. [Bundling Visual C++ redistributable](#55---bundling-the-visual-c-redistributable)
+1. [Bundling binaries](#16---bundling-binaries)
+2. [Bundling plugins](#26---bundling-plugins)
+3. [Bundling QML libraries](#36---bundling-qml-libraries)
+4. [Bundling sip](#46---bundling-sip)
+5. [Bundling Extras](#56---bundling-extras)
+6. [Bundling Visual C++ redistributable](#66---bundling-the-visual-c-redistributable)
 
 <br>
 <br>
 
-#### 1/4 - Bundling binaries
+#### 1/6 - Bundling binaries
 
 The first and most obvious fact is that we need to include the Qt binaries into the distribution. PyQt is merely a C-to-Python translator for these binaries and without them it won't do much.
 
@@ -193,7 +195,7 @@ This application failed to start because it could not find or load the Qt platfo
 $ python test.py
 ```
 
-It's still not working? That's because although we have copied the plugins, Qt doesn't know where to look for them. We can tell it by doing including a special Qt file called `qt.conf`, which looks like this.
+It's still not working? That's because although we have copied the plugins, Qt doesn't know where to look for them. We can tell it by including a special file called `qt.conf`, which looks like this.
 
 **qt.conf**
 
@@ -215,7 +217,7 @@ This tells Qt to prefix all of it's *default search paths* with the *parent dire
 <br>
 <br>
 
-#### 3/4 - Bundling QML Libraries
+#### 3/6 - Bundling QML Libraries
 
 As mentioned above, if we want to be able to use QML, we must include it's libraries. Let's start by confirming that running a QML application currently *does not* work.
 
@@ -243,9 +245,67 @@ Due to `qt.conf`, Qt will know to look for *this exact* directory in the parent 
 <br>
 <br>
 
-#### 4/4 - Bundling the Visual C++ Redistributable
 
-The next and final step is coming to us from Visual Studio-land. And that is the Visual C++ Redistributable.
+#### 4/6 - Bundling sip
+
+Sip is a dependency of PyQt5, we can prove this by temporarily renaming it from the Python site-packages directory.
+
+**Prove that sip is a dependency**
+
+1. Rename `sip.pyd` in `C:\Python27\Lib\site-packages`
+2. To `_sip.pyd`
+3. Run test
+
+ ```cmd
+$ python test.py
+ImportError: No module named sip
+```
+
+**Bundling sip**
+
+1. Copy `sip.pyd` from `C:\Python27\Lib\site-packages`
+2. To `C:\Python27\Lib\site-packages\PyQt5`
+3. Run test
+
+```cmd
+$ python test.py
+```
+
+<br>
+<br>
+
+
+#### 5/6 - Bundling Extras
+
+Apart from including everything Qt, we are also going to want to include the work done by Riverbank Software.
+
+**To bundle all extras**
+
+1. Download and install the [PyQt5 for Python 3][py3qt5] distribution (you won't need Python 3 installed).
+2. Copy the following directories from `C:\Python34\Lib\site-packages\PyQt5`
+
+ ```
+doc
+examples
+include
+mkspecs
+qsci
+sip
+translations
+uic
+```
+
+3. Into `C:\Python27\Lib\site-packages\PyQt5`
+4. Remove `C:\Python27\Lib\site-packages\PyQt5\uic\port_v3` (as it only applies to Python 3)
+
+
+<br>
+<br>
+
+
+#### 6/6 - Bundling the Visual C++ Redistributable
+
+The next and final step is coming to us from Visual Studio-land. And that is the Visual C++ re-distributable.
 
 ```cmd
 msvcr120.dll
