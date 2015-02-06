@@ -383,6 +383,8 @@ The scheme is:
 - (0, **2**, 0) means updates to the Qt library (such as this).
 - (**0**, 2, 0) means backwards-incompatible changes.
 
+**See [[Versioning|Versioning]] for details**
+
 <br>
 <br>
 
