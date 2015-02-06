@@ -348,13 +348,118 @@ $ python test.py
 
 You should now be able to run the test successfully regardless of the files in your `System32` directory.
 
+
 <br>
 <br>
 <br>
+
+
+
+# Versioning
+
+In addition to bundling, we'll need to append versioning information to the package so as to keep track of which `python-qt5` release is the latest one.
+
+**To append version numbers**
+
+1. Open `C:\Python27\Lib\site-packages\PyQt5\__init__.py` in your favorite text editor.
+2. Append the following.
+
+ ```python
+version_info = (0, 2, 0)  # Version of this release
+version = "%s.%s.%s" % version_info
+__version__ = version
+```
+
+The scheme is:
+
+- *Fixes* increment the `patch` portion of the version.
+- Updates to the Qt library (such as this) increment the `minor` portion.
+- Changes that make a version *incompatible* with a previous version increment the `major` portion.
+
+<br>
+<br>
+
+#### Versioning Extras
+
+In addition, we'll also include information about which version of PyQt and Qt were used in the making of this distribution.
+
+**Appending extras**
+
+1. Open `C:\Python27\Lib\site-packages\PyQt5\__init__.py` in your favorite text editor.
+2. Append the following.
+
+ ```python
+pyqt_version_info = (5, 4, 0)
+pyqt_version = "%s.%s.%s" % pyqt_version_info
+__pyqt_version__ = pyqt_version
+ 
+qt_version_info = (5, 4, 0)
+qt_version = "%s.%s.%s" % qt_version_info
+__qt_version__ = qt_version
+```
+
+You can find an example of a full `__init__.py` [**here**](https://gist.github.com/mottosso/042043b9680ca88c225e#file-__init__-py)
+
+
+
+<br>
+<br>
+<br>
+
+
 
 # Pushing
 
-NOT COMPLETE
+Now that we've got a working copy of PyQt5, it's time to update the repository. The first thing we'll need to do is clone the exiting state of the repository.
+
+ ```cmd
+$ cd c:\
+$ mkdir github
+$ cd github
+$ git clone https://github.com/pyqt/python-qt5.git
+$ cd python-qt5
+```
+
+
+<br>
+<br>
+
+
+#### Get rid of the old**
+
+Now we will rip it apart, leaving only the what is needed for GitHub and Travis to function.
+
+1. Remove the `c:\github\python-qt5\PyQt5` directory.
+2. Remove everything in `c:\github\python-qt5\src`
+
+
+<br>
+<br>
+
+
+#### In with the new**
+
+Next we'll bring in the new.
+
+1. Copy `PyQt5` from `C:\Python27\Lib\site-packages`
+2. To `c:\github\python-qt5`
+3. Copy the source distributions `PyQt-gpl-5.4` and `sip-4.16.5
+4. Into `c:\github\python-qt5\src`
+
+
+<br>
+<br>
+
+
+#### Give it a big push
+
+And that's it. Now we push.
+
+```cmd
+$ git add .
+$ git commit -m "Updating Qt to 5.4"
+```
+
 
 <br>
 <br>
