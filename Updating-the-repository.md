@@ -94,26 +94,25 @@ Qt, and therefore PyQt, have a number of requirements on the environment in whic
 ImportError: DLL load failed: The specified module could not be found.
 ```
 
-The reason it worked before was because of the `PATH` environment variable we set up for compilation, remember? The one pointing to the Qt `\bin` directory. But we can't ask users to first install PyQt5, and *then* install Qt. We'd like them to install *just* PyQt5 and be done with it. 
+The reason it worked before was because of the `PATH` environment variable we set up for compilation, remember? The one pointing to the Qt `\bin` directory? But we can't ask users to first install PyQt5, and *then* install Qt. We'd like them to install *just* PyQt5 and be done with it. 
 
 And that's exactly what we'll be doing in this part.
 
 **Table of contents**
 
-1. [Bundling binaries](#15-bundling-binaries)
-2. Bundling plugins
-3. Bundling qt.conf
-4. Bundling QML libraries
-5. Bundling Visual C++ redistributable
+1. [Bundling binaries](#15---bundling-binaries)
+2. [Bundling plugins](#25---bundling-plugins)
+3. [Bundling QML libraries](#45---bundling-qml-libraries)
+4. [Bundling Visual C++ redistributable](#55---bundling-the-visual-c-redistributable)
 
 <br>
 <br>
 
-#### 1/5 - Bundling binaries
+#### 1/4 - Bundling binaries
 
-The first and most obvious fact is that we need to include the Qt binaries into the distribution. PyQt cannot work without the original Qt binaries.
+The first and most obvious fact is that we need to include the Qt binaries into the distribution. PyQt is merely a C-to-Python translator for these binaries and without them it won't do much.
 
-We can prove this by including the binaries to the `PATH` and running the above test again.
+We can prove this by including the binaries to the `PATH` and running the test again.
 
 ```cmd
 $ set PATH=%PATH%;C:\Qt\5.4\msvc2013_64\bin
@@ -164,7 +163,7 @@ Excellent. What's next?
 <br>
 <br>
 
-#### 2/5 - Bundling the Qt Plug-ins
+#### 2/4 - Bundling the Qt Plug-ins
 
 Qt ships with a number of plug-ins; one of these plug-ins is the QPA, for Qt Platform Abstraction. Without this, we will not be able to make much use of PyQt5.
 
@@ -193,43 +192,7 @@ This application failed to start because it could not find or load the Qt platfo
 $ python test.py
 ```
 
-It's still not working? That's because although we have copied the plugins, Qt doesn't know where to look for them. We can tell it by doing this.
-
-```cmd
-$ set QT_PLUGIN_PATH=C:\Python27\Lib\site-packages\PyQt5\plugins
-$ test.py
-```
-
-The test should now be working.
-
-**To make this addition permanent**
-
-1. Add the following to the `PyQt5.__init__.py`
-
- ```python
-import os
-import sys
-
-dirname = os.path.dirname(__file__)
-sys.path.insert(0, dirname)
-
-os.environ['QT_PLUGIN_PATH'] = os.path.join(dirname, 'plugins')
-```
-
-2. Run `test.py` from a *new* terminal.
-
-**Read more about QPA here**
-
-- http://doc.qt.io/qt-5/qpa.html
-
-<br>
-<br>
-
-#### 3/5 - Bundling qt.conf
-
-If you run `qmlscene.exe` from within your `PyQt5` directory, you'll notice that you get the very same error as we got above.
-
-This is because this executable isn't reading from the `__init__.py`, which is only read when using PyQt5 via Python. For this and other executables to become aware of where to find it's plugins, we will need to add a file called `qt.conf` within the same directory.
+It's still not working? That's because although we have copied the plugins, Qt doesn't know where to look for them. We can tell it by doing including a special Qt file called `qt.conf`, which looks like this.
 
 **qt.conf**
 
@@ -238,18 +201,22 @@ This is because this executable isn't reading from the `__init__.py`, which is o
 Prefix = .
 ```
 
-This tells Qt to prefix all of it's search paths with the *parent directory of `qt.conf`*.
+This tells Qt to prefix all of it's *default search paths* with the *parent directory of `qt.conf`*. This includes paths to plugins, but also QML libraries.
 
-**Read more about Qt.conf here**
+1. Save `qt.conf` in your `C:\Python27\Lib\site-packages\PyQt5` directory.
+2. Run the test again to confirm.
+
+**Read more about QPA and Qt.conf here**
 
 - http://doc.qt.io/qt-5/qt-conf.html
+- http://doc.qt.io/qt-5/qpa.html
 
 <br>
 <br>
 
-#### 4/5 - Bundling QML
+#### 3/4 - Bundling QML Libraries
 
-That's all good, but we can't actually make use of any QML libraries yet.
+As mentioned above, if we want to be able to use QML, we must include it's libraries. Let's start by confirming that running a QML application currently *does not* work.
 
 1. Download [`test.qml`]
 2. Run `test.qml`
@@ -263,6 +230,7 @@ module "QtQuick" is not installed
 
 1. Copy `qml` from `C:\Qt\5.4\msvc2013_64`
 2. To `C:\Python27\Lib\site-packages\PyQt5`
+3. You should now have a directory called `C:\Python27\Lib\site-packages\PyQt5\qml`
 3. Run `test.qml`
 
  ```cmd
@@ -274,9 +242,9 @@ Due to `qt.conf`, Qt will know to look for *this exact* directory in the parent 
 <br>
 <br>
 
-#### 5/5 - Bundling the Visual C++ Redistributable
+#### 4/4 - Bundling the Visual C++ Redistributable
 
-There is another dependency that comes to us from Visual Studio-land. And that is the Visual C++ Redistributable.
+The next and final step is coming to us from Visual Studio-land. And that is the Visual C++ Redistributable.
 
 ```cmd
 msvcr120.dll
@@ -286,7 +254,32 @@ msvcp120.dll
 C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT
 ```
 
-To prove this, boot up clean workstation. Ideally one without anything installed. Copy your distribution over and run the test from above.
+To prove this, let us temporarily rename this file and run our test.
+
+**To prove the dependency on Visual C++ redistributable**
+
+1. Rename either `msvcr120.dll` or `msvcp120.dll` in `C:\Windows\System32`
+2. To `_msvcr120.dll` or `_msvcp120.dll`
+3. Run the test.
+
+ ```cmd
+$ python test.py
+ImportError: DLL load failed: The specified module could not be found.
+```
+
+4. Restore the names.
+
+**To bundle the Visual C++ redistributable**
+
+1. Copy `msvcr120.dll` and `msvcp120.dll` from `C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT`
+2. To `C:\Python27\Lib\site-packages\PyQt5`
+3. Run the test
+
+ ```cmd
+$ python test.py
+```
+
+You should now be able to run the test successfully regardless of the files in your `System32` directory.
 
 <br>
 <br>
