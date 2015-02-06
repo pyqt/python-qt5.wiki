@@ -502,6 +502,7 @@ And you're done. Thanks for taking the time to update the PyQt5 distribution and
 
 - Script this guide
 - More testing
+- Simplify [setup.py:get_package_data()](https://github.com/pyqt/python-qt5/blob/master/setup.py)
 
 > Help wanted.
 
