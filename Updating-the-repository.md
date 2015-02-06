@@ -75,7 +75,7 @@ c:\Python27\Lib\site-packages\PyQt5
 
 #### Testing to be sure
 
-1. Download [`test.py`][gists] from the helper gist.
+1. Download [`test.py`](https://gist.github.com/mottosso/042043b9680ca88c225e#file-test-py) from the helper gist.
 2. Run `test.py`
 
 You should be seeing a window with a single clickable button in it.
@@ -90,8 +90,8 @@ Now for the tricky part.
 
 Qt, and therefore PyQt, have a number of requirements on the environment in which it is to be run. Right off the bat, you'll notice that if you run run the same test from above in a *new* terminal, **it will fail**.
 
-```python
->>> from PyQt5 import QtWidgets
+```cmd
+$ python test.py
 ImportError: DLL load failed: The specified module could not be found.
 ```
 
@@ -493,6 +493,17 @@ $ git push
 > See [Releases][] for examples of previous releases.
 
 And you're done. Thanks for taking the time to update the PyQt5 distribution and happy programming!
+
+<br>
+<br>
+<br>
+
+# Todo
+
+- Script this guide
+- More testing
+
+> Help wanted.
 
 [pip]: http://stackoverflow.com/questions/20101834/pip-install-from-github-repo-branch
 [version]: https://github.com/pyqt/python-qt5/blob/master/PyQt5/__init__.py#L34
