@@ -315,6 +315,8 @@ msvcp120.dll
 C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT
 ```
 
+<br>
+
 To prove this, let us temporarily rename this file and run our test.
 
 **To prove the dependency on Visual C++ redistributable**
@@ -329,6 +331,8 @@ ImportError: DLL load failed: The specified module could not be found.
 ```
 
 4. Restore the names.
+
+<br>
 
 **To bundle the Visual C++ redistributable**
 
