@@ -20,6 +20,7 @@ Before we get started, let's make sure we're on the same page.
 $ cd %HOMEPATH%\Downloads\
 ```
 
+[gists]: https://gist.github.com/mottosso/042043b9680ca88c225e
 [python]: https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi
 [vs]: http://www.visualstudio.com/
 [Qt]: http://www.qt.io/download-open-source/
@@ -74,7 +75,7 @@ c:\Python27\Lib\site-packages\PyQt5
 
 #### Testing to be sure
 
-1. Download [`test.py`](https://gist.github.com/mottosso/042043b9680ca88c225e) from the helper gist.
+1. Download [`test.py`][gists] from the helper gist.
 2. Run `test.py`
 
 You should be seeing a window with a single clickable button in it.
@@ -218,7 +219,7 @@ This tells Qt to prefix all of it's *default search paths* with the *parent dire
 
 As mentioned above, if we want to be able to use QML, we must include it's libraries. Let's start by confirming that running a QML application currently *does not* work.
 
-1. Download [`test.qml`]
+1. Download [`test.qml`][gists]
 2. Run `test.qml`
 
  ```cmd
