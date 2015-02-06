@@ -74,15 +74,8 @@ c:\Python27\Lib\site-packages\PyQt5
 
 #### Testing to be sure
 
-```cmd
-$ python
->>> import sys
->>> from PyQt5 import QtWidgets
->>> app = QtWidgets.QApplication(sys.argv)
->>> button = QtWidgets.QPushButton("Hello")
->>> button.setFixedSize(200, 200)
->>> button.show()
-```
+1. Download [`test.py`](https://gist.github.com/mottosso/042043b9680ca88c225e) from the helper gist.
+2. Run `test.py`
 
 You should be seeing a window with a single clickable button in it.
 
@@ -103,9 +96,15 @@ ImportError: DLL load failed: The specified module could not be found.
 
 This is due to the environment we set up prior to compiling. At the end of this part, we would like to be able to distribute PyQt5 as a single self-contained folder to any computer with no strings attached.
 
+**Table of contents**
+
+1. Bundling binaries
+2. Bundling
+
+<br>
 <br>
 
-#### Bundling binaries
+#### 1/5 - Bundling binaries
 
 The first and most obvious fact is that we need to include the Qt binaries into the distribution. PyQt cannot work without the original Qt binaries.
 
@@ -113,13 +112,7 @@ We can prove this by including the binaries to the `PATH` and running the above 
 
 ```cmd
 $ set PATH=%PATH%;C:\Qt\5.4\msvc2013_64\bin
-$ python
->>> import sys
->>> from PyQt5 import QtWidgets
->>> app = QtWidgets.QApplication(sys.argv)
->>> button = QtWidgets.QPushButton("Hello")
->>> button.setFixedSize(200, 200)
->>> button.show()
+$ python test.py
 ```
 
 The `\bin` directory is however very large, how do we know which ones to include? I'm glad you asked. In a nutshell, we need *all* of them, except for..
@@ -127,13 +120,14 @@ The `\bin` directory is however very large, how do we know which ones to include
 - Files ending with "d.dll"
 - Files ending with ".pdb"
 
-Let's copy them all over and run this snipped to clean up.
+**Copy binaries**
 
-- [clean_binaries.py](https://gist.github.com/mottosso/042043b9680ca88c225e)
+1. Copy everything under `C:\Qt\5.4\msvc2013_64\bin`
+2. To `C:\Python27\Lib\site-packages\PyQt5`
+3. Download [`clean_binaries.py`][gist] from the helper gist
+4. Run `clean_bin.py` within the `PyQt5` directory
 
-From your terminal.
-
-```cmd
+ ```cmd
 $ cd c:\Python27\Lib\site-packages\PyQt5
 $ python clean_binaries.py
 ...
@@ -148,6 +142,8 @@ Removing .\Qt5XmlPatternsd.pdb
 Finished
 ```
 
+[gist]: https://gist.github.com/mottosso/042043b9680ca88c225e
+
 <br>
 
 #### Testing
@@ -155,30 +151,125 @@ Finished
 With that out of the way, let's test it.
 
 ```cmd
-$ python
->>> import sys
->>> from PyQt5 import QtWidgets
->>> app = QtWidgets.QApplication(sys.argv)
->>> button = QtWidgets.QPushButton("Hello")
->>> button.setFixedSize(200, 200)
->>> button.show()
+$ python test.py
 ```
 
 Excellent. What's next? 
 
 <br>
+<br>
 
-#### Qt Platform Abstraction
+#### 2/5 - Bundling the Qt Plug-ins
 
-New in Qt 5 is the QPA, or Qt Platform Abstraction. Because of this, we now need to bundle the relevant platform-specific binaries as well.
+Qt ships with a number of plug-ins; one of these plug-ins is the QPA, for Qt Platform Abstraction. Without this, we will not be able to make much use of PyQt5.
+
+We can prove this by temporarily renaming the `plugins` directory of the original Qt distribution.
+
+**Proving the dependency of plugins**
+
+1. Rename `plugins` in `C:\Qt\5.4\msvc2013_64`
+2. To `_plugins`
+3. Run `test.py`
+
+ ```cmd
+$ python test.py
+This application failed to start because it could not find or load the Qt platform plugin "windows".
+```
+
+**To bundle the plugins**
+
+1. Copy `plugins` from `c:\Qt\5.4\msvc2013_64`
+2. To `C:\Python27\Lib\site-packages\PyQt5`
+3. Run `clean_binaries.py` to clean up unwanted files.
+4. You should now have a directory `C:\Python27\Lib\site-packages\PyQt5\plugins`
+5. Run `test.py`
+
+ ```cmd
+$ python test.py
+```
+
+It's still not working? That's because although we have copied the plugins, Qt doesn't know where to look for them. We can tell it by doing this.
+
+```cmd
+$ set QT_PLUGIN_PATH=C:\Python27\Lib\site-packages\PyQt5\plugins
+$ test.py
+```
+
+The test should now be working.
+
+**To make this addition permanent**
+
+1. Add the following to the `PyQt5.__init__.py`
+
+ ```python
+import os
+import sys
+
+dirname = os.path.dirname(__file__)
+sys.path.insert(0, dirname)
+
+os.environ['QT_PLUGIN_PATH'] = os.path.join(dirname, 'plugins')
+```
+
+2. Run `test.py` from a *new* terminal.
 
 **Read more about QPA here**
 
 - http://doc.qt.io/qt-5/qpa.html
 
 <br>
+<br>
 
-#### Visual C++ Redistributable
+#### 3/5 - Bundling qt.conf
+
+If you run `qmlscene.exe` from within your `PyQt5` directory, you'll notice that you get the very same error as we got above.
+
+This is because this executable isn't reading from the `__init__.py`, which is only read when using PyQt5 via Python. For this and other executables to become aware of where to find it's plugins, we will need to add a file called `qt.conf` within the same directory.
+
+**qt.conf**
+
+```cmd
+[Paths]
+Prefix = .
+```
+
+This tells Qt to prefix all of it's search paths with the *parent directory of `qt.conf`*.
+
+**Read more about Qt.conf here**
+
+- http://doc.qt.io/qt-5/qt-conf.html
+
+<br>
+<br>
+
+#### 4/5 - Bundling QML
+
+That's all good, but we can't actually make use of any QML libraries yet.
+
+1. Download [`test.qml`]
+2. Run `test.qml`
+
+ ```cmd
+$ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test.qml
+module "QtQuick" is not installed
+```
+
+**Bundle the QML libraries.
+
+1. Copy `qml` from `C:\Qt\5.4\msvc2013_64`
+2. To `C:\Python27\Lib\site-packages\PyQt5`
+3. Run `test.qml`
+
+ ```cmd
+$ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test.qml
+```
+
+Due to `qt.conf`, Qt will know to look for *this exact* directory in the parent directory of `qt.conf`.
+
+<br>
+<br>
+
+#### 5/5 - Bundling the Visual C++ Redistributable
 
 There is another dependency that comes to us from Visual Studio-land. And that is the Visual C++ Redistributable.
 
@@ -196,22 +287,15 @@ To prove this, boot up clean workstation. Ideally one without anything installed
 <br>
 <br>
 
-# THIS GUIDE IS NOT COMPLETE
+# Pushing
+
+NOT COMPLETE
 
 <br>
 <br>
 <br>
 
-1. Include original source (required by the LGPL license)
-2. How to compile
-3. How to bundle
-4. How to trigger a PyPI build (via travis, currently)
-
-<br>
-<br>
-<br>
-
-## Upload to PyPI
+# Upload to PyPI
 
 Once the repository is in a *working state*, it's time to upload onto PyPI.
 
