@@ -14,11 +14,6 @@ Before we get started, let's make sure we're on the same page.
 - You have downloaded and installed [Python 2.7.9 x86-64][python]
 - You have downloaded and extracted [sip][] and [PyQt5][]
 - You can run Python by typing `python` from your command prompt
-- You are in the parent directory of the extracted sip and PyQt5 distributions.
-
- ```cmd
-$ cd %HOMEPATH%\Downloads\
-```
 
 [gists]: https://gist.github.com/mottosso/042043b9680ca88c225e
 [python]: https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi
