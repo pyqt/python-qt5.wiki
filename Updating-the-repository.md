@@ -35,7 +35,6 @@ Head on over to your terminal and let's get compiling.
 ```bash
 # Setup Visual C++ x64
 $ "c:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\amd64\vcvars64.bat"
-# Start compiling
 $ cd sip-4.16.5
 $ python configure.py
 $ nmake
@@ -47,7 +46,6 @@ $ nmake install
 #### Compiling PyQt5
 
 ```bash
-# With Visual C++ x64 setup, let's continue
 $ cd ..\PyQt-gpl-5.4
 # This part requires that the Qt binaries are on your PATH
 $ set PATH=%PATH%;C:\Qt\5.4\msvc2013_64\bin
