@@ -9,10 +9,11 @@ This document is intended for contributors who wishes to update or modify this r
 Before we get started, let's make sure we're on the same page.
 
 - You are running a 64-bit version of Windows 7 or above
-- You have Visual Studio 2013
+- You have downloaded and installed [Visual Studio 2013][vs]
 - You have downloaded and installed the [MSVC 2013 version of Qt][Qt]
 - You have downloaded and extracted [sip][] and [PyQt5][]
 
+[vs]: http://www.visualstudio.com/
 [Qt]: http://www.qt.io/download-open-source/
 [sip]: http://www.riverbankcomputing.com/software/sip/download
 [PyQt5]: http://www.riverbankcomputing.com/software/pyqt5/download
