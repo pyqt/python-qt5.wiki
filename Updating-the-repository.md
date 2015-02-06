@@ -359,47 +359,40 @@ You should now be able to run the test successfully regardless of the files in y
 
 In addition to bundling, we'll need to append versioning information to the package so as to keep track of which `python-qt5` release is the latest one.
 
+1. Start by copying [the original `__init__.py`][init]
+2. To `C:\Python27\Lib\site-packages\PyQt5`
+3. Overwrite existing
+
+Next we'll increment the version number according to our toolchain.
+
 **To append version numbers**
 
 1. Open `C:\Python27\Lib\site-packages\PyQt5\__init__.py` in your favorite text editor.
-2. Append the following.
+2. Increment the following.
 
  ```python
-version_info = (0, 2, 0)  # Version of this release
-version = "%s.%s.%s" % version_info
-__version__ = version
+version_info = (0, 2, 0)
 ```
 
 The scheme is:
 
-- *Fixes* increment the `patch` portion of the version.
-- Updates to the Qt library (such as this) increment the `minor` portion.
-- Changes that make a version *incompatible* with a previous version increment the `major` portion.
+- (0, 2, **0**) means *fixes*
+- (0, **2**, 0) means updates to the Qt library (such as this).
+- (**0**, 2, 0) means backwards-incompatible changes.
 
 <br>
 <br>
 
 #### Versioning Extras
 
-In addition, we'll also include information about which version of PyQt and Qt were used in the making of this distribution.
-
-**Appending extras**
-
-1. Open `C:\Python27\Lib\site-packages\PyQt5\__init__.py` in your favorite text editor.
-2. Append the following.
+In addition, we'll also increment the PyQt and Qt versions that were used in the making of this distribution.
 
  ```python
 pyqt_version_info = (5, 4, 0)
-pyqt_version = "%s.%s.%s" % pyqt_version_info
-__pyqt_version__ = pyqt_version
- 
 qt_version_info = (5, 4, 0)
-qt_version = "%s.%s.%s" % qt_version_info
-__qt_version__ = qt_version
 ```
 
-You can find an example of a full `__init__.py` [**here**](https://gist.github.com/mottosso/042043b9680ca88c225e#file-__init__-py)
-
+> The reason we need both is because it's possible that these two differ.
 
 
 <br>
@@ -437,14 +430,37 @@ Now we will rip it apart, leaving only the what is needed for GitHub and Travis 
 <br>
 
 
-#### In with the new**
+#### In with the new
 
-Next we'll bring in the new.
+Now we fill it back up with our newly compiled distribution.
 
 1. Copy `PyQt5` from `C:\Python27\Lib\site-packages`
 2. To `c:\github\python-qt5`
-3. Copy the source distributions `PyQt-gpl-5.4` and `sip-4.16.5
+3. Copy the source distributions `PyQt-gpl-5.4` and `sip-4.16.5`
 4. Into `c:\github\python-qt5\src`
+5. The GPL requires that we include these.
+
+
+<br>
+<br>
+
+
+#### Test
+
+Before we push it out into the wild, let's make sure it works.
+
+**To make sure it works**
+
+1. On another machine/environment
+2. Install with pip.
+
+ ```cmd
+$ pip install virtualenv
+$ virtualenv test-qt5 --no-site-packages
+$ test-qt5\Scripts\activate
+(test-qt5) $ pip install c:\github\python-qt5
+(test-qt5) $ python c:\github\test.py
+```
 
 
 <br>
@@ -453,11 +469,12 @@ Next we'll bring in the new.
 
 #### Give it a big push
 
-And that's it. Now we push.
+Assuming everything worked out, we can now push.
 
 ```cmd
 $ git add .
 $ git commit -m "Updating Qt to 5.4"
+$ git push
 ```
 
 
@@ -467,33 +484,15 @@ $ git commit -m "Updating Qt to 5.4"
 
 # Upload to PyPI
 
-Once the repository is in a *working state*, it's time to upload onto PyPI.
+> This potion requires that you have *write* access to the repository. If you don't, please feel free to push to your own fork and submit a *pull-request* and I'll ensure it gets uploaded to PyPI as soon as possible!
 
-1. Make sure your distribution works.
-1. Increment the version number within [`__init__.py`][version] tag the current commit with the current version number; e.g. 0.1.8.
+1. Go to the [Releases][] page on GitHub.
+2. Tag the release with it's version name; e.g. `0.2.0`
+3. From here, Travis will compile and upload the release to PyPI.
 
- ```python
- # Expose versions
- version_info = (0, 1, 8) # Increment this
- ```
+> See [Releases][] for examples of previous releases.
 
- - For *small fixes* and *updates*, increment the `patch` component; e.g. `8` in this case.
- - For updates to the *PyQt5* or *Qt* distribution, increment the `minor` component; e.g. `1` in this case.
- - For updates that make distributions *incompatible* between each other, increment the `major` component, `0` in this case.
- - In general, follow the [Semantic Versioning scheme][semver]
-
-2. Update the **Qt** and **PyQt5** version numbers with those you use to compile.
-
-  ```python
-  pyqt_version_info = (5, 3, 2) # Update this
-  qt_version_info = (5, 3, 1) # And this
-  ```
-
-2. Commit to GitHub
-3. Tag the release *using the version as name*. Once tagged, Travis will automatically upload to PyPI.
- 
- > See [Releases][] for reference.
-
+And you're done. Thanks for taking the time to update the PyQt5 distribution and happy programming!
 
 [pip]: http://stackoverflow.com/questions/20101834/pip-install-from-github-repo-branch
 [version]: https://github.com/pyqt/python-qt5/blob/master/PyQt5/__init__.py#L34
