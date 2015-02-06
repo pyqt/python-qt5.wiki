@@ -99,7 +99,10 @@ This is due to the environment we set up prior to compiling. At the end of this 
 **Table of contents**
 
 1. Bundling binaries
-2. Bundling
+2. Bundling plugins
+3. Bundling qt.conf
+4. Bundling QML libraries
+5. Bundling Visual C++ redistributable
 
 <br>
 <br>
