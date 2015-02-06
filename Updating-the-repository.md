@@ -11,8 +11,16 @@ Before we get started, let's make sure we're on the same page.
 - You are running a 64-bit version of Windows 7 or above
 - You have downloaded and installed [Visual Studio 2013][vs]
 - You have downloaded and installed the [MSVC 2013 version of Qt][Qt]
+- You have downloaded and installed [Python 2.7.9 x86-64][python]
 - You have downloaded and extracted [sip][] and [PyQt5][]
+- You can run Python by typing `python` from your command prompt
+- You are in the parent directory of the extracted sip and PyQt5 distributions.
 
+ ```cmd
+$ cd %HOMEPATH%\Downloads\
+```
+
+[python]: https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi
 [vs]: http://www.visualstudio.com/
 [Qt]: http://www.qt.io/download-open-source/
 [sip]: http://www.riverbankcomputing.com/software/sip/download
@@ -93,7 +101,7 @@ Right off the bat, you'll notice that if you run run the same test from above in
 ImportError: DLL load failed: The specified module could not be found.
 ```
 
-This is due to the environment we setup prior to compiling. To emulate this environment, we'll have to configure it. Ideally without user interaction.
+This is due to the environment we set up prior to compiling. At the end of this part, we would like to be able to distribute PyQt5 as a single self-contained folder to any computer with no strings attached.
 
 <br>
 
@@ -112,7 +120,6 @@ $ python
 >>> button = QtWidgets.QPushButton("Hello")
 >>> button.setFixedSize(200, 200)
 >>> button.show()
-# Works!
 ```
 
 The `\bin` directory is however very large, how do we know which ones to include? I'm glad you asked. In a nutshell, we need *all* of them, except for..
@@ -157,7 +164,23 @@ $ python
 >>> button.show()
 ```
 
-Amazing. What's next? Well, turns out it doesn't quite stop there. There is another dependency that comes to us from Visual Studio-land. And that is the Visual C++ Redistributable.
+Excellent. What's next? 
+
+<br>
+
+#### Qt Platform Abstraction
+
+New in Qt 5 is the QPA, or Qt Platform Abstraction. Because of this, we now need to bundle the relevant platform-specific binaries as well.
+
+**Read more about QPA here**
+
+- http://doc.qt.io/qt-5/qpa.html
+
+<br>
+
+#### Visual C++ Redistributable
+
+There is another dependency that comes to us from Visual Studio-land. And that is the Visual C++ Redistributable.
 
 ```cmd
 msvcr120.dll
@@ -167,7 +190,7 @@ msvcp120.dll
 C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT
 ```
 
-To prove this, boot up another workstation. Ideally one without anything installed (you have one of those, right?). Copy your distribution over and run the text from above.
+To prove this, boot up clean workstation. Ideally one without anything installed. Copy your distribution over and run the test from above.
 
 <br>
 <br>
