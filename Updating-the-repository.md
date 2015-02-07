@@ -106,6 +106,22 @@ The reason it worked before was because of the `PATH` environment variable we se
 
 And that's exactly what we'll be doing in this part.
 
+```
+   ____________
+  |            |                                ____________
+  |            |                               |            |
+  | c:\Qt      |                               |            |
+  |            |------------------------------>| PyQt5      |  <--- You are here
+  |____________|                               |            |
+                                               |____________|
+   ____________                                       ^
+  |            |                                      |
+  |            |                                      |
+  | System     |______________________________________|
+  |            |
+  |____________|
+```
+
 **Table of contents**
 
 1. [Bundling binaries](#16---bundling-binaries)
