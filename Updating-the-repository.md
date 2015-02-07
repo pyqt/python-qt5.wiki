@@ -97,19 +97,19 @@ Now for the tricky part.
 
 ```                  
                              \ 
-   ____________               \
-  |            |               \                        ____________
+   ____________               \                         ____________
+  |            |               \                       |            |
   |            |                \                      |            |
   | c:\Qt      |                 \                     |            |
-  |            |----------------- \ ------------------>| PyQt5      |
+  |            |----------------- \ ------------------>|            |
   |____________|                   \                   |            |
-                                    \                  |____________|
-   ____________                      \                        ^
-  |            |                      \                       |
-  |            |                       \                      |
-  | System     |_______________________ \ ____________________|
-  |            |                         \
-  |____________|                          \
+                                    \                  |  PyQt5     |
+   ____________                      \                 |            |
+  |            |                      \                |            |
+  |            |                       \               |            |
+  | System     |----------------------- \ ------------>|            |
+  |            |                         \             |            |
+  |____________|                          \            |____________|
                                            \
                                             \
 ```
@@ -149,7 +149,7 @@ $ set PATH=%PATH%;C:\Qt\5.4\msvc2013_64\bin
 $ test1.py
 ```
 
-The `\bin` directory is however very large, how do we know which ones to include? I'm glad you asked. In a nutshell, without rigorious testing and assumption making, the safest thing we can do is to include *all* of them, except for..
+The `\bin` directory is however very large, how do we know which ones to include? I'm glad you asked. In a nutshell, without rigorous testing and assumption making, the safest thing we can do is to include *all* of them, except for..
 
 - Files ending with "d.dll"
 - Files ending with ".pdb"
