@@ -11,7 +11,9 @@
 <QT_DIR>: Absolute path to Qt binaries
 ```
 
-## Details
+<br>
+<br>
+<br>
 
 #### QT_QPA_PLATFORM_PLUGIN_PATH
 
@@ -21,6 +23,9 @@ Point specifically to platform plugins.
 Applies to: Qt 5
 Example: <QT_DIR>/plugins/platforms
 ```
+
+<br>
+<br>
 
 #### QT_PLUGIN_PATH
 Point to pre-defined hierarchy of plugins.
@@ -48,6 +53,9 @@ Example content:
     /sqldrivers
 ```
 
+<br>
+<br>
+
 #### QML_IMPORT_PATH
 
 Absolute path of QtQuick 1 libraries.
@@ -60,6 +68,9 @@ Example content:
     /qoffscreen.dll
     /qwindows.dll
 ```
+
+<br>
+<br>
 
 #### QML2_IMPORT_PATH
 
