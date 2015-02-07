@@ -15,6 +15,16 @@ Before we get started, let's make sure we're on the same page.
 - You have downloaded and extracted [sip][] and [PyQt5][]
 - You can run Python by typing `python` from your command prompt
 
+<br>
+
+#### Downloading developer resources
+
+As we bundle, we'll be using a few snippets of code to test our work and make sure we're on the right track. If you would like to follow along, this is how what you do.
+
+```cmd
+$ git clone https://gist.github.com/042043b9680ca88c225e.git resources
+```
+
 [gists]: https://gist.github.com/mottosso/042043b9680ca88c225e
 [python]: https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi
 [vs]: http://www.visualstudio.com/
@@ -70,8 +80,10 @@ c:\Python27\Lib\site-packages\PyQt5
 
 #### Testing to be sure
 
-1. Download [`test.py`](https://gist.github.com/mottosso/042043b9680ca88c225e#file-test-py) from the helper gist.
-2. Run `test.py`
+```cmd
+$ cd ..\resources
+$ test1.py
+```
 
 You should be seeing a window with a single clickable button in it.
 
@@ -86,7 +98,7 @@ Now for the tricky part.
 Qt, and therefore PyQt, have a number of requirements on the environment in which it is to be run. Right off the bat, you'll notice that if you run run the same test from above in a *new* terminal, **it will fail**.
 
 ```cmd
-$ python test.py
+$ test1.py
 ImportError: DLL load failed: The specified module could not be found.
 ```
 
@@ -114,7 +126,7 @@ We can prove this by including the binaries to the `PATH` and running the test a
 
 ```cmd
 $ set PATH=%PATH%;C:\Qt\5.4\msvc2013_64\bin
-$ python test.py
+$ test1.py
 ```
 
 The `\bin` directory is however very large, how do we know which ones to include? I'm glad you asked. In a nutshell, without rigorious testing and assumption making, the safest thing we can do is to include *all* of them, except for..
@@ -131,12 +143,12 @@ Which is only used for development.
 
 1. Copy everything under `C:\Qt\5.4\msvc2013_64\bin`
 2. To `C:\Python27\Lib\site-packages\PyQt5`
-3. Download [`clean_binaries.py`][gist] from the helper gist
-4. Run `clean_bin.py` within the `PyQt5` directory
+3. Cd to `C:\Python27\Lib\site-packages\PyQt5`
+4. Run `clean_binaries.py`
 
  ```cmd
 $ cd c:\Python27\Lib\site-packages\PyQt5
-$ python clean_binaries.py
+$ clean_binaries.py
 ...
 Removing .\Qt5Widgetsd.dll
 Removing .\Qt5Widgetsd.pdb
@@ -155,13 +167,11 @@ Finished
 
 #### Testing
 
-With that out of the way, let's test it.
+With that out of the way, let's test it. In a *new* terminal.
 
 ```cmd
-$ python test.py
+$ test1.py
 ```
-
-Excellent. What's next? 
 
 <br>
 <br>
@@ -176,10 +186,10 @@ We can prove this by temporarily renaming the `plugins` directory of the origina
 
 1. Rename `plugins` in `C:\Qt\5.4\msvc2013_64`
 2. To `_plugins`
-3. Run `test.py`
+3. Run `test1.py`
 
  ```cmd
-$ python test.py
+$ test1.py
 This application failed to start because it could not find or load the Qt platform plugin "windows".
 ```
 
@@ -189,10 +199,10 @@ This application failed to start because it could not find or load the Qt platfo
 2. To `C:\Python27\Lib\site-packages\PyQt5`
 3. Run `clean_binaries.py` to clean up unwanted files.
 4. You should now have a directory `C:\Python27\Lib\site-packages\PyQt5\plugins`
-5. Run `test.py`
+5. Run `test1.py`
 
  ```cmd
-$ python test.py
+$ test1.py
 ```
 
 It's still not working? That's because although we have copied the plugins, Qt doesn't know where to look for them. We can tell it by including a special file called `qt.conf`, which looks like this.
@@ -221,8 +231,7 @@ This tells Qt to prefix all of it's *default search paths* with the *parent dire
 
 As mentioned above, if we want to be able to use QML, we must include it's libraries. Let's start by confirming that running a QML application currently *does not* work.
 
-1. Download [`test.qml`][gists]
-2. Run `test.qml`
+1. Run test2
 
  ```cmd
 $ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test.qml
@@ -234,13 +243,22 @@ module "QtQuick" is not installed
 1. Copy `qml` from `C:\Qt\5.4\msvc2013_64`
 2. To `C:\Python27\Lib\site-packages\PyQt5`
 3. You should now have a directory called `C:\Python27\Lib\site-packages\PyQt5\qml`
-3. Run `test.qml`
+3. Run test2
 
  ```cmd
-$ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test.qml
+$ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test2.qml
 ```
 
 Due to `qt.conf`, Qt will know to look for libraries in this directory.
+
+There is however one caveat. `qt.conf` is found in the directory of the executable, but when integrating QML with Python `qmlscene.exe` is no longer the executable; `python.exe` is and so `qt.conf` can not be found.
+
+We can prove this by running `test3.py`
+
+```cmd
+$ test3.py
+
+```
 
 <br>
 <br>
@@ -254,10 +272,10 @@ Sip is a dependency of PyQt5, we can prove this by temporarily renaming it from 
 
 1. Rename `sip.pyd` in `C:\Python27\Lib\site-packages`
 2. To `_sip.pyd`
-3. Run test
+3. Run test1
 
  ```cmd
-$ python test.py
+$ test1.py
 ImportError: No module named sip
 ```
 
@@ -265,10 +283,10 @@ ImportError: No module named sip
 
 1. Copy `sip.pyd` from `C:\Python27\Lib\site-packages`
 2. To `C:\Python27\Lib\site-packages\PyQt5`
-3. Run test
+3. Run test1
 
 ```cmd
-$ python test.py
+$ test1.py
 ```
 
 <br>
@@ -323,10 +341,10 @@ To prove this, let us temporarily rename this file and run our test.
 
 1. Rename either `msvcr120.dll` or `msvcp120.dll` in `C:\Windows\System32`
 2. To `_msvcr120.dll` or `_msvcp120.dll`
-3. Run the test.
+3. Run test1
 
  ```cmd
-$ python test.py
+$ test1.py
 ImportError: DLL load failed: The specified module could not be found.
 ```
 
@@ -338,10 +356,10 @@ ImportError: DLL load failed: The specified module could not be found.
 
 1. Copy `msvcr120.dll` and `msvcp120.dll` from `C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\redist\x64\Microsoft.VC120.CRT`
 2. To `C:\Python27\Lib\site-packages\PyQt5`
-3. Run the test
+3. Run test1
 
  ```cmd
-$ python test.py
+$ test1.py
 ```
 
 You should now be able to run the test successfully regardless of the files in your `System32` directory.
@@ -351,6 +369,18 @@ You should now be able to run the test successfully regardless of the files in y
 <br>
 <br>
 
+
+# Testing
+
+To start off, temporarily rename your Qt directory.
+
+1. Rename `Qt` in `C:\`
+2. To `_Qt`
+3. Run all tests
+
+<br>
+<br>
+<br>
 
 
 # Versioning
@@ -461,7 +491,7 @@ $ pip install virtualenv
 $ virtualenv test-qt5 --no-site-packages
 $ test-qt5\Scripts\activate
 (test-qt5) $ pip install c:\github\python-qt5
-(test-qt5) $ python c:\github\test.py
+(test-qt5) $ python c:\github\test1.py
 ```
 
 
