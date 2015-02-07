@@ -153,7 +153,7 @@ The `\bin` directory is however very large, how do we know which ones to include
 
 - Files ending with "d.dll"
 - Files ending with ".pdb"
-- [exclusion_list.yaml][exclude]
+- [Full exclusion list here][exclude]
 
 Which is only used for development.
 
