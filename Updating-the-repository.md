@@ -100,7 +100,7 @@ And that's exactly what we'll be doing in this part.
 2. [Bundling plugins](#26---bundling-plugins)
 3. [Bundling QML libraries](#36---bundling-qml-libraries)
 4. [Bundling sip](#46---bundling-sip)
-5. [Bundling Extras](#56---bundling-extras)
+5. [Bundling extras](#56---bundling-extras)
 6. [Bundling Visual C++ redistributable](#66---bundling-the-visual-c-redistributable)
 
 <br>
