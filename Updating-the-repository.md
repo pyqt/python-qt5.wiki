@@ -363,6 +363,8 @@ In addition to bundling, we'll need to append versioning information to the pack
 
 Next we'll increment the version number according to our toolchain.
 
+[init]: https://github.com/pyqt/python-qt5/blob/master/PyQt5/__init__.py
+
 **To append version numbers**
 
 1. Open `C:\Python27\Lib\site-packages\PyQt5\__init__.py` in your favorite text editor.
