@@ -159,8 +159,7 @@ Which is only used for development.
 
 1. Copy everything under `C:\Qt\5.4\msvc2013_64\bin`
 2. To `C:\Python27\Lib\site-packages\PyQt5`
-3. Cd to `C:\Python27\Lib\site-packages\PyQt5`
-4. Run `clean_binaries.py`
+3. Run `clean_binaries.py`
 
  ```cmd
 $ cd c:\Python27\Lib\site-packages\PyQt5
