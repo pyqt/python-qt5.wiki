@@ -93,6 +93,7 @@ You should be seeing a window with a single clickable button in it.
 
 # Bundling
 
+Now for the tricky part.
 
 ```                  
                              \ 
@@ -112,9 +113,6 @@ You should be seeing a window with a single clickable button in it.
                                            \
                                             \
 ```
-
-
-Now for the tricky part.
 
 Qt, and therefore PyQt, have a number of requirements on the environment in which it is to be run. Right off the bat, you'll notice that if you run run the same test from above in a *new* terminal, **it will fail**.
 
