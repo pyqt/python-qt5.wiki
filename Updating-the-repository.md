@@ -235,26 +235,6 @@ Prefix = .
 
 This tells Qt to prefix all of it's *default search paths* with the *parent directory of `qt.conf`*. This includes paths to plugins, but also QML libraries.
 
-For reference, here are all the default values.
-
-| Entry                | Default value
-|----------------------|-------------------------------------
-| Prefix               | QCoreApplication::applicationDirPath()
-| Documentation        | doc
-| Headers              | include
-| Libraries            | lib
-| LibraryExecutables   | libexec
-| Binaries             | bin
-| Plugins              | plugins
-| Imports              | imports
-| Qml2Imports          | qml
-| ArchData             | .
-| Data                 | .
-| Translations         | translations
-| Examples             | examples
-| Tests                | tests
-| Settings             | .
-
 1. Save `qt.conf` in your `C:\Python27\Lib\site-packages\PyQt5` directory.
 2. Overwrite existing.
 3. Run the test again to confirm.
