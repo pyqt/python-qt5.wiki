@@ -100,7 +100,7 @@ You should be seeing a window with a single clickable button in it.
   |            |       \                        ____________
   |            |        \                      |            |
   | c:\Qt      |         \                     |            |
-  |            |--------- \ ------------------>| PyQt5      |  <--- You are here
+  |            |--------- \ ------------------>| PyQt5      |
   |____________|           \                   |            |
                             \                  |____________|
    ____________              \                        ^
