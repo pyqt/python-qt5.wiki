@@ -229,7 +229,7 @@ $ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test.qml
 module "QtQuick" is not installed
 ```
 
-**Bundle the QML libraries.
+**To bundle the QML libraries**
 
 1. Copy `qml` from `C:\Qt\5.4\msvc2013_64`
 2. To `C:\Python27\Lib\site-packages\PyQt5`
@@ -240,7 +240,7 @@ module "QtQuick" is not installed
 $ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test.qml
 ```
 
-Due to `qt.conf`, Qt will know to look for *this exact* directory in the parent directory of `qt.conf`.
+Due to `qt.conf`, Qt will know to look for libraries in this directory.
 
 <br>
 <br>
