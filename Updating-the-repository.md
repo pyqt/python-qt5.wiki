@@ -230,14 +230,38 @@ It's still not working? That's because although we have copied the plugins, Qt d
 
 ```cmd
 [Paths]
-Prefix = .
+Prefix = Lib/site-packages/PyQt5
+Binaries = Lib/site-packages/PyQt5
 ```
 
-This tells Qt to prefix all of it's *default search paths* with the *parent directory of `qt.conf`*. This includes paths to plugins, but also QML libraries.
+This file must be located next to the executable of our program, which in our case is the Python 2.7 interpreter; `C:\Python27\python.exe`.
 
-1. Save `qt.conf` in your `C:\Python27\Lib\site-packages\PyQt5` directory.
-2. Overwrite existing.
-3. Run the test again to confirm.
+1. Save this file
+2. To `C:\Python27\qt.conf`
+3. Run tests to confirm that it is now working.
+
+`python.exe` however is not the only executable we might need. For example, Qt ships with `qmlscene.exe` which can be used as a standalone executable for testing QML programs. If we run this file, we will get the same error as before.
+
+```cmd
+$ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test2.qml
+This application failed to start because it could not find or load the Qt platform plugin "windows".
+```
+
+As just mentioned, Qt will look to `qt.conf` to tell it where to find it's dependencies and `qt.conf` **must** be located next to the executable, which in this case is `qmlscene.exe`.
+
+**To fix qmlscene.exe and other executables in this directory**
+
+1. Save this file.
+
+ ```cmd
+[Paths]
+Prefix = .
+Binaries = .
+```
+
+2. To `C:\Python27\Lib\site-packages\PyQt5\qt.conf`
+3. Re-run test2 to confirm that it is working.
+
 
 **Read more about QPA and Qt.conf here**
 
@@ -249,9 +273,11 @@ This tells Qt to prefix all of it's *default search paths* with the *parent dire
 
 #### 3/6 - Bundling QML Libraries
 
-As mentioned above, if we want to be able to use QML, we must include it's libraries. Let's start by confirming that running a QML application currently *does not* work.
+As mentioned above, if we want to be able to use QML, we must include it's libraries. Let's start by confirming that without the original `c:\Qt` directory, running a QML application currently *does not* work.
 
-1. Run test2
+1. Rename `c:\Qt`
+2. To `c:\_Qt`
+3. Run test2
 
  ```cmd
 $ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test.qml
@@ -261,24 +287,22 @@ module "QtQuick" is not installed
 **To bundle the QML libraries**
 
 1. Copy `qml` from `C:\Qt\5.4\msvc2013_64`
-2. To `C:\Python27\Lib\site-packages\PyQt5`
-3. You should now have a directory called `C:\Python27\Lib\site-packages\PyQt5\qml`
-3. Run test2
+2. Run `clean_binaries.py` to clean up development files.
+
+ ```cmd
+$ C:\Python27\Lib\site-packages\PyQt5
+$ c:\clean_binaries
+```
+
+3. To `C:\Python27\Lib\site-packages\PyQt5`
+4. You should now have a directory called `C:\Python27\Lib\site-packages\PyQt5\qml`
+5. Run test2
 
  ```cmd
 $ C:\Python27\Lib\site-packages\PyQt5\qmlscene.exe test2.qml
 ```
 
-Due to `qt.conf`, Qt will know to look for libraries in this directory.
-
-There is however one caveat. `qt.conf` is found in the directory of the executable, but when integrating QML with Python `qmlscene.exe` is no longer the executable; `python.exe` is and so `qt.conf` can not be found.
-
-We can prove this by running `test3.py`
-
-```cmd
-$ test3.py
-
-```
+We can also confirm that the integration of QML and Python works by running `test3.py`.
 
 <br>
 <br>
@@ -301,9 +325,20 @@ ImportError: No module named sip
 
 **Bundling sip**
 
+Because we want to be able to have both PyQt4 and PyQt5 on our PYTHONPATH, we must bundle `sip` within PyQt5.
+
 1. Copy `sip.pyd` from `C:\Python27\Lib\site-packages`
 2. To `C:\Python27\Lib\site-packages\PyQt5`
-3. Run test1
+2. In `C:\Python27\Lib\site-packages\PyQt5\__init__.py`
+3. Add this.
+
+ ```python
+import os
+import sys
+sys.path.insert(0, os.path.dirname(__file__))
+```
+
+4. Run test1 to confirm
 
 ```cmd
 $ test1.py
@@ -323,7 +358,6 @@ Apart from including everything Qt, we are also going to want to include the wor
 2. Copy the following directories from `C:\Python34\Lib\site-packages\PyQt5`
 
  ```
-doc
 examples
 include
 mkspecs
@@ -392,11 +426,16 @@ You should now be able to run the test successfully regardless of the files in y
 
 # Testing
 
-To start off, temporarily rename your Qt directory.
+Run all tests, make sure they work.
 
-1. Rename `Qt` in `C:\`
-2. To `_Qt`
-3. Run all tests
+
+```cmd
+$ test1.py
+$ test2.py
+$ test3.py
+```
+
+Copy the PyQt5 directory to a new computer, and re-run the tests.
 
 <br>
 <br>
