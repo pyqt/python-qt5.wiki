@@ -290,8 +290,8 @@ module "QtQuick" is not installed
 2. Run `clean_binaries.py` to clean up development files.
 
  ```cmd
-$ C:\Python27\Lib\site-packages\PyQt5
-$ c:\clean_binaries
+$ cd C:\Python27\Lib\site-packages\PyQt5
+$ clean_binaries.py
 ```
 
 3. To `C:\Python27\Lib\site-packages\PyQt5`
