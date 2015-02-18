@@ -42,9 +42,11 @@ Pip install PyQt5 in the site-packages of Python, but since we're cloning it our
 
  ```bash
 [Paths]
-Prefix = c:\github\python-qt5\PyQt5
-Binaries = c:\github\python-qt5\PyQt5
+Prefix = c:/github/python-qt5/PyQt5
+Binaries = c:/github/python-qt5/PyQt5
 ```
+
+4. Make sure to only use *forward slashes* (/) and no back slashes (\\).
 
 4. Where each path must point to the `PyQt5` subdirectory of where you cloned.
 
