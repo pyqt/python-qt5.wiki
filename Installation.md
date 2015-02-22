@@ -32,7 +32,7 @@ $ git clone https://github.com/pyqt/python-qt5.git
 
 **Initializing Python**
 
-Pip install PyQt5 in the site-packages of Python, but since we're cloning it ourselves, we'll need to make this location accessible to Python manually.
+Pip automatically creates a `qt.conf` file in your Python directory, Qt needs this in order to run successfully. We'll need to create it by hand.
 
 1. In your Python directory - e.g. `c:\Python27`
 
