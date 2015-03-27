@@ -5,6 +5,7 @@ Welcome to the wiki for PyQt5 using Python 2.7. For Python 3.4, head [here][py34
 
 - [[Home|home]]
 - [[Installation|Installation]]
+- [[FAQ|FAQ]]
 
 **Developer Resources**
 
