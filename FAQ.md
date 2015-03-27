@@ -4,6 +4,13 @@ This may be due to a conflicting version of Qt already existing on your system.
 
 The Qt runtime always looks at `c:\Qt` for binaries before resorting to it's associated `qt.conf` so if you've got a version of Qt installed that doesn't align itself with the version used to compile PyQt5 then you might get this error.
 
+**To check which version PyQt5 was compiled with**
+
+```python
+import PyQt5
+print PyQt5.qt_version
+```
+
 > plugin cannot be loaded for module "QtQuick"
 
 See above
