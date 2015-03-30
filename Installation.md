@@ -61,6 +61,7 @@ $ python
 >>> button = QtWidgets.QPushButton("Hello")
 >>> button.setFixedSize(400, 400)
 >>> button.show()
+>>> app.exec_()
 ```
 
 Python Qt5 is fully encapsulated and requires no further tweaking. If this isn't true for you, that is a bug and you may [submit an issue][issue] or [pull-request with a fix][pr].
