@@ -9,25 +9,21 @@ To install PyQt5 on your system you will need.
 
 # Installation
 
-You've got two options.
-
-**A) Pip from GitHub**
-
-Pip will install python-qt5 into your `site-packages` directory.
-
-```bash
-$ pip install git+https://github.com/pyqt/python-qt5.git
-```
-
-**B) Clone from GitHub**
-
-Cloning allows you to install python-qt5 anywhere.
+This will install PyQt5 into a local directory.
 
 ```bash
 $ cd c:\github
 $ git clone https://github.com/pyqt/python-qt5.git
 $ cd python-qt5
 $ python -c "import util;util.createqtconf()"
+```
+
+**Install globally**
+
+To use PyQt5, you will either need to append the `\python-qt5` directory to your `PYTHONPATH` **or** install it globally like this.
+
+```bash
+$ python setup.py install
 ```
 
 <br>
