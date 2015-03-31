@@ -1,6 +1,6 @@
 To install PyQt5 on your system you will need.
 
-1. [Python x64](https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi)
+1. [Python](https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi)
 2. [Git](http://git-scm.com/download/win)
 
 <br>
