@@ -11,7 +11,7 @@ To install PyQt5 on your system you will need.
 
 You've got two options.
 
-**C) Pip from GitHub**
+**A) Pip from GitHub**
 
 Pip will install python-qt5 into your `site-packages` directory.
 
