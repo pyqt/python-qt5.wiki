@@ -16,7 +16,6 @@ You've got two options.
 Pip will install python-qt5 into your `site-packages` directory.
 
 ```bash
-$ cd c:\github
 $ pip install git+https://github.com/pyqt/python-qt5.git
 ```
 
@@ -25,6 +24,7 @@ $ pip install git+https://github.com/pyqt/python-qt5.git
 Cloning allows you to install python-qt5 anywhere.
 
 ```bash
+$ cd c:\github
 $ git clone https://github.com/pyqt/python-qt5.git
 $ cd python-qt5
 $ python -c "import util;util.createqtconf()"
@@ -36,7 +36,7 @@ $ python -c "import util;util.createqtconf()"
 
 # Test
  ```bash
-$ set PYTHONPATH=c:\github\python-qt5
+$ set PYTHONPATH=c:\github\python-qt5  # Only if you cloned
 $ python
 >>> import sys
 >>> from PyQt5 import QtWidgets
