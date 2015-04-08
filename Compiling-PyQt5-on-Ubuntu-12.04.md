@@ -8,7 +8,7 @@ To complete this compilation, there are three files which you'll need.
 2. [`sip-4.16.5`][sip]
 3. [`PyQt 5.3.2`][pyqt]
 
-> 5.4 was recently released, and it's quite likely that the process is identical to compiling 5.3.1, but I have yet to give it a try.
+> Tested with 5.3.1 and 5.4.1.
 
 [sip]: http://sourceforge.net/projects/pyqt/files/sip/sip-4.16.5/sip-4.16.5.tar.gz
 [pyqt]: http://sourceforge.net/projects/pyqt/files/PyQt5/PyQt-5.3.2/PyQt-gpl-5.3.2.tar.gz/download
