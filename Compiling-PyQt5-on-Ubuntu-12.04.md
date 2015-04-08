@@ -86,7 +86,9 @@ PyQt should now be accessible from the version of Python you first ran `configur
 >>> from PyQt5 import QtWidgets
 >>> app = QtWidgets.QApplication(sys.argv)
 >>> button = QtWidgets.QPushButton("Hello, World!")
+>>> button.setFixedSize(100, 50)
 >>> button.show()
+>>> app.exec_()
 ```
 
 If this produces a new window with a single button in it, you're good to go!
