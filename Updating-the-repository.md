@@ -30,7 +30,7 @@ $ git clone https://gist.github.com/042043b9680ca88c225e.git resources
 [vs]: http://www.visualstudio.com/
 [Qt]: http://www.qt.io/download-open-source/
 [sip]: http://www.riverbankcomputing.com/software/sip/download
-[PyQt5]: http://www.riverbankcomputing.com/software/pyqt5/download
+[PyQt5]: http://www.riverbankcomputing.com/software/pyqt/download5
 
 <br>
 <br>
