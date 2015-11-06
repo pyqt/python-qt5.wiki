@@ -68,6 +68,8 @@ $ nmake
 $ nmake install
 ```
 
+When trying to build PyQt5.5.1 if you run into a problem with missing ```qgeolocation.h``` the best option is to remove the ```QLocation``` folder of the PyQt5 package and wait until it is fixed. You won't get to use the functionality but the rest will be available.
+
 <br>
 
 Several minutes later, you should have a working copy of PyQt5 and sip in your Python's site-packages directory.
