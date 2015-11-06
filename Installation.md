@@ -1,3 +1,5 @@
+If you are looking for instruction on **how to build** it [go here](https://github.com/pyqt/python-qt5/wiki/Updating-the-repository)
+
 To install PyQt5 on your system you will need.
 
 1. [Python](https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi)
