@@ -10,9 +10,9 @@ To install PyQt5 on your system you will need.
 
 # Download
 
-You can either download a zip or clone the repository.
+You can either..
 
-**The clone the repository**
+**A. Clone the repository**
 
 To clone, ensure you have [Git](http://git-scm.com/download/win) available on your system.
 
@@ -20,7 +20,7 @@ To clone, ensure you have [Git](http://git-scm.com/download/win) available on yo
 $ git clone https://github.com/pyqt/python-qt5.git
 ```
 
-**To download zip**
+**B. Or download the zip**
 
 1. [Download archive](https://github.com/pyqt/python-qt5/archive/master.zip)
 2. Unpack
