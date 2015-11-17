@@ -68,7 +68,7 @@ $ nmake
 $ nmake install
 ```
 
-> When trying to build PyQt5.5.1 if you run into a problem with missing ```qgeolocation.h``` the best option is to remove the ```QLocation``` folder of the PyQt5 package and wait until it is fixed. You won't get to use the functionality but the rest will be available.
+> When trying to build PyQt5.5.1 if you run into a problem with missing ```qgeolocation.h``` the solution according to the [mailing list](https://www.riverbankcomputing.com/pipermail/pyqt/2015-November/036583.html) is to use: ```python configure.py --disable QtPositioning```. If you require the functionality other solutions are provided in that thread.
 
 <br>
 
