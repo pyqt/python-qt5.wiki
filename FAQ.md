@@ -18,3 +18,6 @@ See above
 > PyQt5/qml/QtQuick.2/qtquick2plugin.dll: The specified procedure could not be found.
 
 See above
+
+> What is this providing as opposed to the PYPI found: https://pypi.python.org/pypi/PyQt5/5.5.1
+
