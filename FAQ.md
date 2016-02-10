@@ -21,3 +21,10 @@ See above
 
 > What is this providing as opposed to the PYPI found: https://pypi.python.org/pypi/PyQt5/5.5.1
 
+I believe that particular version doesn't actually contain binaries; it is merely a placeholder made by the original author.
+
+You could try installing it, and see what happens.
+
+```bash
+$ pip install PyQt5
+```
