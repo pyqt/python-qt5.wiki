@@ -22,7 +22,7 @@ To complete this compilation, there are three files which you'll need.
 
  ```bash
 # First turn the newly downloaded file into an executable
-$ chomd +x qt-opensource-linux-x64-5.3.1.run
+$ chmod +x qt-opensource-linux-x64-5.3.1.run
 $ ./qt-opensource-linux-x64-5.3.1.run
 ```
 
