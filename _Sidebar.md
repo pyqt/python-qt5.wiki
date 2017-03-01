@@ -15,5 +15,6 @@ Welcome to the wiki for PyQt5 using Python 2.7. For Python 3.4, head [here][py34
 
 **Compilation Instructions**
 
+- [[Compiling for CentOS 7]]
 - [[Compiling for Ubuntu 12.04|Compiling-PyQt5-on-Ubuntu-12.04]]
 - [[Compiling for MVSC 2015|Building Qt with Visual Studio 2015]]
