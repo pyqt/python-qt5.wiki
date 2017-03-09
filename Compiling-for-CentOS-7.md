@@ -43,7 +43,6 @@ cd PyQt5_gpl-5.8
 # This takes a minute or two.
 #
 # --qmake: Tell compiler about location of Qt binaries
-# --sip-incdir: Tell compiler about location of sip library
 $ python configure.py --qmake ~/Qt/5.8/gcc_64/bin/qmake
 
 # Now we can run make.
